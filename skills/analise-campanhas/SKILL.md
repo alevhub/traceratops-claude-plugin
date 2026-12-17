@@ -28,6 +28,13 @@ O servidor já classifica cada item e explica o `motivo`. Não invente outra ré
 | `AMOSTRA_PEQUENA` | cedo para dizer | esperar; dizer quanto falta |
 | `SEM_RASTREIO` | teve clique e nenhuma visita rastreada: falta UTM | corrigir a UTM (skill `utms-rastreamento`), não julgar |
 
+## 2b. Na jornada de quem comprou (sempre)
+Toda análise de anúncios mostra o bloco `jornadaDosCompradores` de `desempenho_anuncios`, **mesmo quando ninguém ali fechou venda**. Ele traz tudo o que apareceu na jornada das compras do período: anúncio, UTM sem anúncio (Reel, Direct, ManyChat), e-mail, orgânico e direto.
+- **Só jornadas de compradores.** Visitas de quem não comprou não entram aqui; ficam em `rastreado.visitas`, e precisam vir rotuladas como visitas.
+- **Participou não é gerou a venda.** Separe, com rótulo, `iniciou` e `assistiu` (participou) de `fechou` e `unicoToque` (o que o último clique credita).
+- `anuncioDaPlataforma=false` é toque sem anúncio correspondente no Meta/Google: mostre com "sem anúncio", não esconda.
+- Um anúncio que o usuário perguntou e que não aparece no bloco: diga "não apareceu em nenhuma das N compras", com N = `jornadaDosCompradores.compras`.
+
 `utmsSemAnuncio` com muitas visitas significa que parte do resultado não está ligada a nenhum anúncio. Avise: os ROAS acima podem estar subestimados.
 
 ## 3. Explicar por que venceu
@@ -35,7 +42,7 @@ Compare a capa e o texto dos vencedores com os dos perdedores: formato, gancho, 
 
 ## 4. Entregar
 1. **A conclusão em uma frase**, com o número: "O Vídeo depoimento devolve R$ 6,00 para cada R$ 1,00".
-2. **Painel** (skill `painel-visual`): cartões com a capa, a classificação, gasto, receita, ROAS e ROI; e o gráfico de investido × receita.
+2. **Painel** (skill `painel-visual`), sempre que houver mais de um anúncio: cartões com a capa, a classificação, gasto, receita, ROAS e ROI; o gráfico de investido × receita; e o bloco `papel` com a jornada dos compradores. Uma tabela em texto não substitui o painel.
 3. **Até 3 ações**, cada uma com o número que a sustenta, e quando olhar de novo (o tempo mediano até a compra, de `metricas_jornada`; decidir antes disso é cedo).
 
 A mudança é feita pelo usuário no gerenciador de anúncios: o conector não pausa nem altera anúncios.
@@ -50,3 +57,4 @@ A mudança é feita pelo usuário no gerenciador de anúncios: o conector não p
 - Chamar de perdedor um item `SEM_RASTREIO`, `AMOSTRA_PEQUENA` ou `APOIO_NA_JORNADA`.
 - Misturar o ROAS da plataforma (`reportado`) com o do TracerAtops (`rastreado`) sem dizer qual é qual.
 - Somar leads ou vendas de itens "com participação": a mesma venda aparece em vários.
+- Misturar visitas de todo mundo com a jornada dos compradores na mesma coluna sem dizer qual é qual.

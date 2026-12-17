@@ -10,7 +10,7 @@ Define **como mostrar** os resultados. Quem olha precisa entender em 10 segundos
 ## Qual formato
 - **Pergunta simples** ("quantos leads tive?"): responda em texto. Um número não precisa de painel.
 - **Comparação no meio da conversa**: um gráfico só, no visual do chat.
-- **Análise com vários blocos, ou algo para guardar e mostrar a alguém**: o painel pronto, abaixo.
+- **Análise de anúncios, campanhas ou jornada, ou algo para guardar e mostrar a alguém**: o painel pronto, abaixo. Tabela em markdown não conta como visual.
 
 ## O painel pronto
 `assets/painel.html` desenha tudo sozinho a partir de dados: claro e escuro, celular, dica ao passar o mouse e tabela em cada gráfico. Não reescreva o HTML nem o CSS.
@@ -28,7 +28,7 @@ Define **como mostrar** os resultados. Quem olha precisa entender em 10 segundos
 | `anuncios` | `desempenho_anuncios` + capa: `miniaturaPainel` de `ver_anuncios` (`miniaturaParaPainel=true`) em `imagem`; anúncio de pesquisa leva o título em `texto` |
 | `investimentoReceita` | `gasto` e `rastreado.receitaLinear` |
 | `plataformas` | `reportado.compras` × `rastreado.vendasComParticipacao` |
-| `papel` | `rastreado.iniciou`, `assistiu`, `fechou` |
+| `papel` | `jornadaDosCompradores.toques` de `desempenho_anuncios` (ou `papel_dos_anuncios`): `nome`, `iniciou`, `assistiu`, `fechou` = `fechou` + `unicoToque`, e `semAnuncio: true` quando `anuncioDaPlataforma` é false. Inclua quem participou sem fechar |
 | `temperatura` | `base` de `leads_por_temperatura` |
 | `origemLeads` | `origem_dos_leads`, com a parte de quentes em `detalhe` |
 | `agents` | `vendas_por_agent`, sem a linha "(sem agent…)", que vai em `notas` |

@@ -161,7 +161,8 @@ table { border-collapse:collapse; width:100%; margin-top:8px; } th,td { text-ali
     const partes = [['iniciou', 'Iniciou', s1], ['assistiu', 'Assistiu', s2], ['fechou', 'Fechou', s3]];
     const soma = i => partes.reduce((t, [k]) => t + (i[k] || 0), 0);
     const max = Math.max(1e-9, ...d.papel.map(soma));
-    secao('Papel na jornada', 'Em quantas vendas o anúncio trouxe a pessoa, ajudou no meio ou fechou. Uma venda pode contar em mais de um papel.', legenda(partes.map(p => [p[1], p[2]])),
+    d.papel.forEach(i => { if (i.semAnuncio && !String(i.nome).endsWith(' · sem anúncio')) i.nome = i.nome + ' · sem anúncio'; });
+    secao(d.papelTitulo || 'Na jornada de quem comprou', 'Em quantas compras cada um trouxe a pessoa (iniciou), ajudou no meio (assistiu) ou foi o último toque (fechou). Só fechou recebe o crédito do último clique; participar não é gerar a venda. Uma compra conta em várias linhas.', legenda(partes.map(p => [p[1], p[2]])),
       el('div', { classe: 'barras' }, d.papel.map(i => el('div', { classe: 'item' }, el('span', {}, i.nome), el('div', { classe: 'trilhos' }, el('div', { classe: 'trilho' },
         dica(el('div', { classe: 'pilha', estilo: { width: `calc(100% * ${soma(i) / max})` } }, partes.filter(([k]) => i[k] > 0).map(([k, , cor]) => el('b', { estilo: { flex: i[k] + ' 1 0', background: cor } }))),
           `${i.nome}\n${partes.map(([k, n]) => n + ': ' + f(i[k] || 0)).join('\n')}`)))))),

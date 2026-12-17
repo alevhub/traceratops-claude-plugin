@@ -28,7 +28,9 @@
   ],
   "papel": [
     { "nome": "Topo de funil", "iniciou": 14, "assistiu": 2, "fechou": 1 },
-    { "nome": "Vídeo depoimento", "iniciou": 4, "assistiu": 3, "fechou": 13 }
+    { "nome": "Vídeo depoimento", "iniciou": 4, "assistiu": 3, "fechou": 13 },
+    { "nome": "instagram / reel", "iniciou": 6, "assistiu": 1, "fechou": 0, "semAnuncio": true },
+    { "nome": "E-mail boas-vindas", "iniciou": 0, "assistiu": 9, "fechou": 2, "semAnuncio": true }
   ],
   "temperatura": { "FRIO": 820, "MORNO": 310, "QUENTE": 140, "MUITO_QUENTE": 36, "CLIENTE": 210, "SEM_SCORE": 95 },
   "origemLeads": [
