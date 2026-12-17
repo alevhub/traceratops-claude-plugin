@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TracerAtops</title>
+<style>
+:root {
+  color-scheme: light;
+  --plano:#f9f9f9; --sup:#fff; --t1:#191919; --t2:#666; --linha:#e7e7e7; --base:#c2c2c2; --anel:rgba(11,11,11,.10);
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --bom:#0aac23; --atencao:#fbb315; --critico:#dc3c3d;
+  --o1:#84b9f3; --o2:#519ced; --o3:#2370cd; --o4:#1757ac; --o5:#0e3d7e;
+  --o1t:#0b0b0b; --o2t:#0b0b0b; --o3t:#fff; --o4t:#fff; --o5t:#fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --plano:#0b0b0b; --sup:#191919; --t1:#efefef; --t2:#9c9c9c; --linha:#303030; --base:#474747; --anel:rgba(255,255,255,.10);
+    --s1:#338ced; --s2:#e76624; --s3:#00a888;
+    --o1:#b6d5f8; --o2:#84b9f3; --o3:#519ced; --o4:#2370cd; --o5:#1757ac;
+    --o3t:#0b0b0b;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plano:#0b0b0b; --sup:#191919; --t1:#efefef; --t2:#9c9c9c; --linha:#303030; --base:#474747; --anel:rgba(255,255,255,.10);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888;
+  --o1:#b6d5f8; --o2:#84b9f3; --o3:#519ced; --o4:#2370cd; --o5:#1757ac;
+  --o3t:#0b0b0b;
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--plano); color:var(--t1); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:28px 16px 48px; display:grid; gap:16px; }
+h1 { font-size:24px; line-height:1.25; margin:0; } h2 { font-size:17px; margin:0; } h3 { font-size:15px; margin:0; }
+p { margin:0; } .sub { color:var(--t2); font-size:13px; }
+section { background:var(--sup); border:1px solid var(--anel); border-radius:12px; padding:20px; display:grid; gap:14px; min-width:0; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.kpi { background:var(--sup); border:1px solid var(--anel); border-radius:12px; padding:14px 16px; }
+.kpi b { display:block; font-size:24px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; }
+.ads { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
+.ad { border:1px solid var(--anel); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+.capa { height:160px; background:var(--linha); display:grid; place-items:center; color:var(--t2); font-size:13px; text-align:center; padding:0 14px; }
+.capa.img { padding:0; } .capa img { width:100%; height:160px; object-fit:contain; display:block; }
+.ad .corpo { padding:12px 14px 14px; display:grid; gap:8px; align-content:start; }
+.ad h3 { overflow-wrap:anywhere; }
+.selo { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; }
+.selo i { width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font:700 11px/1 system-ui; color:#fff; background:var(--t2); }
+.selo i.bom { background:var(--bom); } .selo i.atencao { background:var(--atencao); color:#0b0b0b; }
+.selo i.critico { background:var(--critico); } .selo i.info { background:var(--s1); }
+dl { display:grid; grid-template-columns:1fr auto; gap:2px 12px; margin:0; font-size:13px; } dt { color:var(--t2); } dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
+a { color:inherit; }
+.legenda { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:var(--t2); }
+.legenda span { display:inline-flex; align-items:center; gap:6px; } .legenda i { width:10px; height:10px; border-radius:3px; }
+.barras { display:grid; gap:12px; }
+.item { display:grid; grid-template-columns:minmax(90px,30%) 1fr; gap:12px; align-items:center; }
+.item > span { font-size:13px; overflow-wrap:anywhere; }
+.trilhos { display:grid; gap:2px; border-left:1px solid var(--base); }
+.trilho { display:flex; align-items:center; gap:8px; min-height:20px; }
+.barra { height:16px; border-radius:0 4px 4px 0; min-width:2px; flex:none; }
+.trilho em { font-style:normal; font-size:13px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.pilha { display:flex; gap:2px; height:18px; min-width:2px; flex:none; } .pilha b { height:100%; } .pilha b:last-child { border-radius:0 4px 4px 0; }
+.todo { display:flex; gap:2px; height:28px; } .todo b { border-radius:4px; min-width:3px; font:600 13px/28px system-ui; padding-left:8px; white-space:nowrap; }
+[data-dica] { cursor:default; outline-offset:2px; }
+.passos { list-style:none; margin:0; padding:0; } .passos li { position:relative; padding:0 0 16px 24px; }
+.passos li::before { content:""; position:absolute; left:4px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--s1); }
+.passos li::after { content:""; position:absolute; left:8.5px; top:20px; bottom:-2px; width:1px; background:var(--base); }
+.passos li:last-child { padding-bottom:0; } .passos li:last-child::after { display:none; } .passos li.fim::before { background:var(--bom); }
+.caminho { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13px; }
+.caminho b { border:1px solid var(--base); border-radius:99px; padding:2px 10px; font-weight:500; }
+.caminhos { display:grid; gap:14px; }
+ol.acoes { margin:0; padding-left:20px; display:grid; gap:10px; }
+details { font-size:13px; } summary { cursor:pointer; color:var(--t2); } .rolar { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; margin-top:8px; } th,td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--linha); font-variant-numeric:tabular-nums; } th:first-child,td:first-child { text-align:left; } th { color:var(--t2); font-weight:500; }
+.aviso { border-left:3px solid var(--atencao); padding:2px 0 2px 12px; font-size:13px; }
+#dica { position:fixed; pointer-events:none; background:var(--t1); color:var(--sup); font-size:13px; padding:6px 10px; border-radius:6px; max-width:280px; white-space:pre-line; display:none; z-index:9; }
+@media (max-width:560px) { .item { grid-template-columns:1fr; gap:4px; } }
+</style>
+</head>
+<body>
+<main id="painel"></main>
+<div id="dica" role="status"></div>
+<!-- Troque o objeto abaixo pelos dados (formato em exemplo.json). Escreva "<" como \u003c dentro dos textos. -->
+<script type="application/json" id="dados">{}</script>
+<script>
+(() => {
+  const d = JSON.parse(document.getElementById('dados').textContent);
+  const raiz = document.getElementById('painel');
+  const el = (tag, props = {}, ...filhos) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (v == null) continue;
+      if (k === 'estilo') Object.assign(n.style, v); else if (k === 'classe') n.className = v; else n.setAttribute(k, v);
+    }
+    n.append(...filhos.flat().filter(f => f != null && f !== '' && f !== false));
+    return n;
+  };
+  const tem = l => Array.isArray(l) && l.length > 0;
+  const nf = (o) => new Intl.NumberFormat('pt-BR', o);
+  const formatos = {
+    moeda: v => nf({ style: 'currency', currency: d.moeda || 'BRL', maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : 2 }).format(v),
+    numero: v => nf({ maximumFractionDigits: 1 }).format(v),
+    roas: v => nf({ minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v) + 'x',
+    pct: v => nf({ maximumFractionDigits: 1 }).format(v) + '%',
+  };
+  const f = (v, tipo = 'numero') => v == null ? 'sem dado' : typeof v === 'string' ? v : formatos[tipo](v);
+  const dica = (n, texto) => { n.dataset.dica = texto; n.tabIndex = 0; n.setAttribute('role', 'img'); n.setAttribute('aria-label', texto.replace(/\n/g, ', ')); return n; };
+  const secao = (titulo, sub, ...corpo) => raiz.append(el('section', {}, el('div', {}, el('h2', {}, titulo), sub && el('p', { classe: 'sub' }, sub)), ...corpo));
+  const legenda = itens => el('div', { classe: 'legenda' }, itens.map(([nome, cor]) => el('span', {}, el('i', { estilo: { background: cor } }), nome)));
+  const tabela = (cab, linhas) => el('details', {}, el('summary', {}, 'Ver em tabela'), el('div', { classe: 'rolar' },
+    el('table', {}, el('thead', {}, el('tr', {}, cab.map(c => el('th', {}, c)))),
+      el('tbody', {}, linhas.map(l => el('tr', {}, l.map(c => el('td', {}, c))))))));
+  // Barras horizontais com uma escala so. series: [{campo, nome, cor}]
+  const barras = (itens, series, tipo) => {
+    const max = Math.max(1e-9, ...itens.flatMap(i => series.map(s => i[s.campo] || 0)));
+    return [
+      series.length > 1 && legenda(series.map(s => [s.nome, s.cor])),
+      el('div', { classe: 'barras' }, itens.map(i => el('div', { classe: 'item' }, el('span', {}, i.nome),
+        el('div', { classe: 'trilhos' }, series.map(s => el('div', { classe: 'trilho' },
+          i[s.campo] == null ? null : dica(el('div', { classe: 'barra', estilo: { width: `calc((100% - 110px) * ${Math.max(0, i[s.campo]) / max})`, background: s.cor } }),
+            `${i.nome}\n${s.nome}: ${f(i[s.campo], tipo)}${i.detalhe ? '\n' + i.detalhe : ''}`),
+          el('em', {}, f(i[s.campo], tipo)))))))),
+      tabela(['', ...series.map(s => s.nome)], itens.map(i => [i.nome, ...series.map(s => f(i[s.campo], tipo))])),
+    ];
+  };
+
+  const c = d.cabecalho || {};
+  raiz.append(el('header', {}, el('h1', {}, c.titulo || 'TracerAtops'),
+    el('p', { classe: 'sub' }, ['TracerAtops', c.empresa, c.periodo, c.modelo && 'Modelo: ' + c.modelo, c.janelaDias && 'Janela: ' + c.janelaDias + ' dias'].filter(Boolean).join(' · '))));
+  if (c.aviso) raiz.append(el('p', { classe: 'aviso' }, c.aviso));
+
+  if (tem(d.resumo)) raiz.append(el('div', { classe: 'kpis' }, d.resumo.map(k => el('div', { classe: 'kpi' },
+    el('span', { classe: 'sub' }, k.nome), el('b', {}, f(k.valor, k.tipo)), k.detalhe && el('span', { classe: 'sub' }, k.detalhe)))));
+
+  if (tem(d.acoes)) secao('O que fazer agora', null, el('ol', { classe: 'acoes' }, d.acoes.map(a => el('li', {}, el('strong', {}, a.titulo), a.motivo && el('div', { classe: 'sub' }, a.motivo)))));
+
+  const selos = {
+    VENCEDOR: ['bom', '✓', 'Vencedor'], APOIO_NA_JORNADA: ['info', '+', 'Ajuda a vender'], MANTER: ['', '=', 'Manter'],
+    PERDEDOR: ['critico', '✕', 'Perdedor'], AMOSTRA_PEQUENA: ['', '…', 'Cedo para dizer'], SEM_RASTREIO: ['atencao', '!', 'Sem rastreio'],
+  };
+  const segura = u => typeof u === 'string' && /^https:\/\//.test(u) ? u : null;
+  if (tem(d.anuncios)) secao('Anúncios', d.anunciosNota, el('div', { classe: 'ads' }, d.anuncios.map(a => {
+    const [cor, icone, nome] = selos[a.classificacao] || ['', '·', a.classificacao || 'Sem classificação'];
+    const imagem = typeof a.imagem === 'string' && /^(data:image\/|https:\/\/)/.test(a.imagem) ? a.imagem : null;
+    const numeros = [['Investido', a.gasto, 'moeda'], ['Receita', a.receita, 'moeda'], ['ROAS', a.roas, 'roas'], ['ROI', a.roi, 'pct'], ['Vendas', a.vendas], ['Leads', a.leads], ['Custo por lead', a.custoPorLead, 'moeda']]
+      .filter(n => n[1] !== undefined);
+    return el('article', { classe: 'ad' },
+      el('div', { classe: imagem ? 'capa img' : 'capa' }, imagem ? el('img', { src: imagem, alt: 'Capa do anúncio ' + a.nome }) : (a.texto || 'Anúncio sem imagem')),
+      el('div', { classe: 'corpo' }, el('span', { classe: 'selo' }, el('i', { classe: cor, 'aria-hidden': 'true' }, icone), nome),
+        el('div', {}, el('h3', {}, a.nome), el('p', { classe: 'sub' }, [a.plataforma, a.campanha].filter(Boolean).join(' · '))),
+        el('dl', {}, numeros.flatMap(([r, v, t]) => [el('dt', {}, r), el('dd', {}, f(v, t))])),
+        a.motivo && el('p', { classe: 'sub' }, a.motivo),
+        segura(a.link) && el('a', { classe: 'sub', href: a.link, target: '_blank', rel: 'noopener noreferrer' }, 'Ver o anúncio')));
+  })));
+
+  const s1 = 'var(--s1)', s2 = 'var(--s2)', s3 = 'var(--s3)';
+  if (tem(d.investimentoReceita)) secao('Investido e receita', 'Receita das vendas rastreadas creditada a cada item', ...barras(d.investimentoReceita, [{ campo: 'receita', nome: 'Receita', cor: s1 }, { campo: 'gasto', nome: 'Investido', cor: s2 }], 'moeda'));
+  if (tem(d.plataformas)) secao('O que a plataforma mostra e o que foi rastreado', 'Vendas com participação da campanha, mesmo sem ser o último clique', ...barras(d.plataformas, [{ campo: 'rastreado', nome: 'Rastreado pelo TracerAtops', cor: s1 }, { campo: 'reportado', nome: 'Reportado pela plataforma', cor: s2 }], d.plataformasTipo || 'numero'));
+
+  if (tem(d.papel)) {
+    const partes = [['iniciou', 'Iniciou', s1], ['assistiu', 'Assistiu', s2], ['fechou', 'Fechou', s3]];
+    const soma = i => partes.reduce((t, [k]) => t + (i[k] || 0), 0);
+    const max = Math.max(1e-9, ...d.papel.map(soma));
+    secao('Papel na jornada', 'Em quantas vendas o anúncio trouxe a pessoa, ajudou no meio ou fechou. Uma venda pode contar em mais de um papel.', legenda(partes.map(p => [p[1], p[2]])),
+      el('div', { classe: 'barras' }, d.papel.map(i => el('div', { classe: 'item' }, el('span', {}, i.nome), el('div', { classe: 'trilhos' }, el('div', { classe: 'trilho' },
+        dica(el('div', { classe: 'pilha', estilo: { width: `calc(100% * ${soma(i) / max})` } }, partes.filter(([k]) => i[k] > 0).map(([k, , cor]) => el('b', { estilo: { flex: i[k] + ' 1 0', background: cor } }))),
+          `${i.nome}\n${partes.map(([k, n]) => n + ': ' + f(i[k] || 0)).join('\n')}`)))))),
+      tabela(['', ...partes.map(p => p[1])], d.papel.map(i => [i.nome, ...partes.map(([k]) => f(i[k] || 0))])));
+  }
+
+  if (d.temperatura) {
+    const niveis = [['FRIO', 'Frios'], ['MORNO', 'Mornos'], ['QUENTE', 'Quentes'], ['MUITO_QUENTE', 'Muito quentes'], ['CLIENTE', 'Clientes']];
+    const total = niveis.reduce((t, [k]) => t + (d.temperatura[k] || 0), 0);
+    if (total) {
+      const pct = v => v / total * 100;
+      secao('Temperatura dos leads', f(total) + ' contatos com pontuação' + (d.temperatura.SEM_SCORE ? ', ' + f(d.temperatura.SEM_SCORE) + ' ainda sem' : ''),
+        legenda(niveis.map(([, n], i) => [n, `var(--o${i + 1})`])),
+        el('div', { classe: 'todo' }, niveis.map(([k, n], i) => {
+          const v = d.temperatura[k] || 0;
+          return v && dica(el('b', { estilo: { flex: v + ' 1 0', background: `var(--o${i + 1})`, color: `var(--o${i + 1}t)`, paddingLeft: pct(v) >= 9 ? null : '0' } }, pct(v) >= 9 ? f(pct(v), 'pct') : null), `${n}: ${f(v)} (${f(pct(v), 'pct')})`);
+        })),
+        tabela(['Nível', 'Contatos', 'Parte'], niveis.map(([k, n]) => [n, f(d.temperatura[k] || 0), f(pct(d.temperatura[k] || 0), 'pct')])));
+    }
+  }
+  if (tem(d.origemLeads)) secao('De onde vêm os leads', d.origemLeadsNota, ...barras(d.origemLeads, [{ campo: 'leads', nome: 'Leads', cor: s1 }]));
+  if (tem(d.agents)) secao('Vendas por agent', 'Receita creditada ao agent do primeiro clique', ...barras(d.agents, [{ campo: 'receita', nome: 'Receita', cor: s1 }], 'moeda'));
+
+  if (tem(d.caminhos)) secao('Caminhos até a compra', null, el('div', { classe: 'caminhos' }, d.caminhos.map(i => el('div', {}, el('div', { classe: 'caminho' },
+    i.etapas.flatMap((e, n) => [n ? '→' : null, el('b', {}, e)])), el('p', { classe: 'sub' }, i.detalhe || '')))));
+  if (d.jornada && tem(d.jornada.toques)) secao(d.jornada.titulo || 'Jornada de uma venda', d.jornada.sub, el('ul', { classe: 'passos' }, d.jornada.toques.map(t =>
+    el('li', { classe: t.compra ? 'fim' : null }, el('strong', {}, t.nome), el('div', { classe: 'sub' }, [t.quando, t.detalhe].filter(Boolean).join(' · '))))));
+  if (tem(d.notas)) secao('Como ler', null, el('div', { classe: 'sub' }, d.notas.map(n => el('p', {}, n))));
+
+  const caixa = document.getElementById('dica');
+  const mostrar = (alvo, x, y) => {
+    caixa.textContent = alvo.dataset.dica; caixa.style.display = 'block';
+    caixa.style.left = Math.max(8, Math.min(x + 12, innerWidth - caixa.offsetWidth - 8)) + 'px';
+    caixa.style.top = Math.max(8, y - caixa.offsetHeight - 10) + 'px';
+  };
+  document.addEventListener('pointermove', e => { const a = e.target.closest?.('[data-dica]'); a ? mostrar(a, e.clientX, e.clientY) : caixa.style.display = 'none'; });
+  document.addEventListener('focusin', e => { const a = e.target.closest?.('[data-dica]'); if (a) { const r = a.getBoundingClientRect(); mostrar(a, r.left, r.top); } });
+  document.addEventListener('focusout', () => { caixa.style.display = 'none'; });
+})();
+</script>
+</body>
+</html>

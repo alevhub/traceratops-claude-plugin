@@ -1,0 +1,15 @@
+{
+  "name": "traceratops",
+  "description": "Plugin oficial do TracerAtops para o Claude.",
+  "owner": {
+    "name": "TracerAtops",
+    "url": "https://www.traceratops.com"
+  },
+  "plugins": [
+    {
+      "name": "traceratops",
+      "source": "./",
+      "description": "Anúncios do Meta e do Google cruzados com vendas reais: vencedores, ROI, leads, jornada e envio de eventos."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "cabecalho": { "titulo": "O anúncio de depoimento vende 6x o que custa", "empresa": "Empresa de exemplo (dados fictícios)", "periodo": "1 a 30/11/2026", "modelo": "linear", "janelaDias": 30, "aviso": "1 anúncio gastou R$ 200 sem UTM: o resultado dele não pode ser medido." },
+  "resumo": [
+    { "nome": "Investido", "valor": 1610, "tipo": "moeda" },
+    { "nome": "Receita dos anúncios", "valor": 4200, "tipo": "moeda", "detalhe": "de R$ 7.400 rastreados" },
+    { "nome": "ROAS", "valor": 2.61, "tipo": "roas" },
+    { "nome": "ROI", "valor": 160.9, "tipo": "pct" },
+    { "nome": "Leads", "valor": 184, "detalhe": "R$ 8,75 por lead" }
+  ],
+  "acoes": [
+    { "titulo": "Aumentar a verba do Vídeo depoimento", "motivo": "ROAS 6,00x com 18 vendas na jornada" },
+    { "titulo": "Não cortar o Topo de funil", "motivo": "Último clique de 0,40x, mas iniciou 14 vendas que outros fecharam" }
+  ],
+  "anuncios": [
+    { "nome": "Vídeo depoimento", "plataforma": "Meta", "campanha": "Vendas novembro", "classificacao": "VENCEDOR", "motivo": "ROAS linear 6,00, acima da média dos anúncios.", "imagem": null, "texto": "Aqui entra miniaturaPainel de ver_anuncios", "gasto": 500, "receita": 3000, "roas": 6, "roi": 500, "vendas": 18, "leads": 90, "link": "https://fb.me/exemplo" },
+    { "nome": "Topo de funil", "plataforma": "Meta", "campanha": "Descoberta", "classificacao": "APOIO_NA_JORNADA", "motivo": "Pouco último clique, mas iniciou 14 vendas.", "gasto": 400, "receita": 900, "roas": 2.25, "roi": 125, "vendas": 16, "leads": 61 },
+    { "nome": "Carrossel", "plataforma": "Meta", "campanha": "Vendas novembro", "classificacao": "PERDEDOR", "motivo": "Gastou 3x o custo por venda sem retorno.", "gasto": 510, "receita": 300, "roas": 0.59, "roi": -41.2, "vendas": 1, "leads": 33 },
+    { "nome": "Busca marca", "plataforma": "Google", "campanha": "Institucional", "classificacao": "SEM_RASTREIO", "motivo": "Cliques sem visita rastreada: confira a UTM.", "texto": "Conheça a marca | Fale com a gente", "gasto": 200, "receita": null, "roas": null, "roi": null }
+  ],
+  "investimentoReceita": [
+    { "nome": "Vídeo depoimento", "receita": 3000, "gasto": 500 },
+    { "nome": "Topo de funil", "receita": 900, "gasto": 400 },
+    { "nome": "Carrossel", "receita": 300, "gasto": 510 }
+  ],
+  "plataformas": [
+    { "nome": "Descoberta", "rastreado": 16, "reportado": 3 },
+    { "nome": "Vendas novembro", "rastreado": 19, "reportado": 24 }
+  ],
+  "papel": [
+    { "nome": "Topo de funil", "iniciou": 14, "assistiu": 2, "fechou": 1 },
+    { "nome": "Vídeo depoimento", "iniciou": 4, "assistiu": 3, "fechou": 13 }
+  ],
+  "temperatura": { "FRIO": 820, "MORNO": 310, "QUENTE": 140, "MUITO_QUENTE": 36, "CLIENTE": 210, "SEM_SCORE": 95 },
+  "origemLeads": [
+    { "nome": "Meta: Vendas novembro", "leads": 123, "detalhe": "31% quentes" },
+    { "nome": "Meta: Descoberta", "leads": 61, "detalhe": "12% quentes" }
+  ],
+  "agents": [
+    { "nome": "Maria", "receita": 2400, "detalhe": "11 vendas, 40 leads" },
+    { "nome": "João", "receita": 900, "detalhe": "4 vendas, 22 leads" }
+  ],
+  "caminhos": [
+    { "etapas": ["Meta", "Google", "Direto"], "detalhe": "32% das compras, ticket médio de R$ 240" },
+    { "etapas": ["Meta", "E-mail"], "detalhe": "18% das compras, ticket médio de R$ 310" }
+  ],
+  "jornada": { "titulo": "Jornada da maior venda", "sub": "R$ 1.200 em 9 dias", "toques": [
+    { "nome": "Meta: Topo de funil", "quando": "9 dias antes", "detalhe": "33% do crédito" },
+    { "nome": "Google: Busca marca", "quando": "4 dias antes", "detalhe": "33% do crédito" },
+    { "nome": "E-mail", "quando": "no dia", "detalhe": "33% do crédito" },
+    { "nome": "Compra aprovada", "quando": "20/11/2026", "compra": true }
+  ] },
+  "notas": ["ROAS e ROI usam a receita creditada pelo modelo linear, sem o custo do produto."]
+}

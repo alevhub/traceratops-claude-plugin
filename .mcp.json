@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "traceratops": {
+      "type": "http",
+      "url": "https://api.traceratops.com/mcp"
+    }
+  }
+}

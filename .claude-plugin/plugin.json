@@ -1,0 +1,31 @@
+{
+  "name": "traceratops",
+  "displayName": "TracerAtops",
+  "version": "1.1.0",
+  "description": "Seus anúncios do Meta e do Google cruzados com as vendas de verdade, no Claude: anúncio vencedor e perdedor com a capa, ROAS e ROI, de onde vêm os leads e quais estão quentes, jornada do cliente, vendas por agent e envio de eventos para o Meta e o Google.",
+  "author": {
+    "name": "TracerAtops",
+    "url": "https://www.traceratops.com"
+  },
+  "homepage": "https://www.traceratops.com",
+  "license": "LicenseRef-Proprietary",
+  "privacyPolicyUrl": "https://www.traceratops.com/privacy-policy",
+  "keywords": [
+    "atribuição",
+    "rastreamento",
+    "tráfego pago",
+    "meta ads",
+    "google ads",
+    "conversions api",
+    "roas",
+    "roi",
+    "leads",
+    "utm",
+    "analytics",
+    "marketing"
+  ],
+  "repository": "https://github.com/alevhub/traceratops-claude-plugin",
+  "documentationUrl": "https://github.com/alevhub/traceratops-claude-plugin#readme",
+  "supportUrl": "https://github.com/alevhub/traceratops-claude-plugin/issues",
+  "termsOfServiceUrl": "https://www.traceratops.com/terms"
+}
